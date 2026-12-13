@@ -1,0 +1,23 @@
+name: Keep Liked Songs small
+
+on:
+  schedule:
+    # Daily at 13:17 UTC. Avoids the busiest top-of-hour schedule slot.
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  archive-overflow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive overflow
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+          KEEP_COUNT: "150"
+        run: python3 liked_keeper.py
