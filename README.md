@@ -21,7 +21,7 @@ Spotify playlist folders are not available in the Web API: apps cannot create fo
 
 1. Fork this repository or create a public repository from it.
 2. Create or reuse a Spotify developer app, and add an HTTPS callback URL you control for the initial authorization. A local PKCE callback works well too: `http://127.0.0.1:8888/callback`.
-3. Obtain a Spotify **user refresh token** with these scopes: `user-library-read`, `user-library-modify`, and `playlist-modify-private`.
+3. Obtain a Spotify **user refresh token** with these scopes: `user-library-read`, `user-library-modify`, `playlist-read-private`, and `playlist-modify-private`.
 4. In GitHub: **Settings → Secrets and variables → Actions**, add:
    - `SPOTIFY_CLIENT_ID`
    - `SPOTIFY_REFRESH_TOKEN`
